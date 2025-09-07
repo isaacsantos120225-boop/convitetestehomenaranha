@@ -1,0 +1,346 @@
+:root {
+    --spidey-red: #d92121;
+    --spidey-blue: #0f4c81;
+    --dark-blue: #0a2d4a;
+    --text-light: #f0f0f0;
+    --text-dark: #333;
+    --background-color: #1a1a1a;
+    --font-title: 'Luckiest Guy', cursive;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--background-color);
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-dark);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Splash Screen */
+#splash-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+#splash-screen h1 {
+    font-family: var(--font-title);
+    color: var(--text-light);
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    margin-top: 20px;
+}
+
+.splash-image {
+    width: 200px;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+/* Invitation Container */
+#invitation-container {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.invitation-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: slideInUp 0.8s forwards;
+}
+
+.deco-web {
+    position: absolute;
+    width: 100px;
+    opacity: 0.2;
+    pointer-events: none;
+}
+.top-left { top: 0; left: 0; transform: rotate(0deg); }
+.top-right { top: 0; right: 0; transform: rotate(90deg); }
+
+header .miranha-img {
+    width: 150px;
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite ease-in-out 1s;
+}
+
+header h1 {
+    font-family: var(--font-title);
+    font-size: 2.8rem;
+    color: var(--spidey-red);
+    text-shadow: 2px 2px var(--dark-blue);
+}
+
+.mission-text {
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    color: var(--dark-blue);
+}
+
+.details, .rsvp {
+    margin-top: 2rem;
+    border-top: 2px dashed var(--spidey-blue);
+    padding-top: 2rem;
+}
+
+.details h2 {
+    font-family: var(--font-title);
+    color: var(--spidey-blue);
+    margin-bottom: 1rem;
+}
+
+.details p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.rsvp-deadline {
+    font-weight: bold;
+    color: var(--spidey-red);
+    margin-bottom: 1rem;
+}
+
+footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+}
+
+#admin-link {
+    font-size: 0.8rem;
+    color: #888;
+    text-decoration: none;
+}
+
+/* Buttons */
+.btn {
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin: 5px;
+}
+
+.btn-primary {
+    background-color: var(--spidey-red);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #b01a1a;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: var(--text-dark);
+}
+.btn-secondary:hover {
+    background-color: #ddd;
+}
+
+#map-button {
+    background-color: var(--spidey-blue);
+    color: white;
+}
+#map-button:hover {
+    background-color: var(--dark-blue);
+}
+
+/* Music Toggle */
+#music-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 60%;
+}
+.music-on { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f4c81'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z'/%3E%3C/svg%3E"); }
+.music-off { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d92121'%3E%3Cpath d='M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z'/%3E%3C/svg%3E"); }
+
+/* Modals */
+#modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1001;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1002;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    animation: fadeIn 0.3s forwards;
+}
+
+.modal h2 {
+    font-family: var(--font-title);
+    color: var(--spidey-blue);
+    margin-bottom: 1rem;
+}
+
+.modal input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Admin Panel */
+#admin-panel {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.tabs {
+    display: flex;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #eee;
+}
+.tab-button {
+    padding: 10px 15px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #aaa;
+}
+.tab-button.active {
+    color: var(--spidey-blue);
+    border-bottom: 3px solid var(--spidey-blue);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+#confirmed-list, #declined-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+#confirmed-list li, #declined-list li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--spidey-red);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+.admin-actions {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-30px); }
+    60% { transform: translateY(-15px); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start;
+    }
+    #splash-screen h1 {
+        font-size: 2rem;
+    }
+    .invitation-card {
+        padding: 1.5rem;
+    }
+    header h1 {
+        font-size: 2.2rem;
+    }
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    #invitation-container {
+        padding: 10px;
+    }
+}
+
